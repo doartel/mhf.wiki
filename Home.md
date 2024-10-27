@@ -11,6 +11,7 @@ architecture-beta
    junction junctionTopLeft
    junction junctionTopCenter
    junction junctionTopRight
+   junction junctionTopRightRight
    junction junctionBottomLeft
    junction junctionBottomCenter
    junction junctionBottomRight
@@ -19,8 +20,9 @@ architecture-beta
    junctionTopLeft:B -- T:feeder
    junctionTopLeft:R -- L:junctionTopCenter
    junctionTopCenter:T -- B:internet
-   executor:T -- B:junctionTopRight
+   executor:T -- B:junctionTopRightRight
    junctionTopRight:L -- R:junctionTopCenter
+   junctionTopRight:R -- L:junctionTopRightRight
 
    junctionBottomLeft:T -- B:feeder
    junctionBottomLeft:R -- L:junctionBottomCenter
