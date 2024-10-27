@@ -6,6 +6,7 @@ architecture-beta
    service feeder(server)[Feeder] in ec2
    service tester(server)[Tester] in ec2
    service executor(server)[Executor] in ec2
+   service checker(server)[Checker] in ec2
    service database(database)[TimeSeriesDB] in ec2
    junction junctionTopLeft
    junction junctionTopCenter
@@ -24,7 +25,8 @@ architecture-beta
    junctionBottomLeft:T -- B:feeder
    junctionBottomLeft:R -- L:junctionBottomCenter
    tester:B -- T:junctionBottomCenter
-   executor:B -- T:junctionBottomRight
+   checker:B -- T:junctionBottomRight
+   checker:R -- L:executor
    junctionBottomCenter:R -- L:junctionBottomRight
    junctionBottomCenter:B -- T:database
 ```
