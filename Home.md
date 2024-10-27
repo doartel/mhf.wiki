@@ -1,14 +1,30 @@
 Here is the components global architecture
 ```mermaid
 architecture-beta
-    group ec2(logos:aws-lambda)[EC2]
+   group ec2(cloud)
+   service internet(internet)
+   service feeder(server)[Feeder] in ec2
+   service tester(server)[Tester] in ec2
+   service executor(server)[Executor] in ec2
+   service database(database)[TimeSeriesDB] in ec2
+   junction junctionTopLeft
+   junction junctionTopCenter
+   junction junctionTopRight
+   junction junctionBottomLeft
+   junction junctionBottomCenter
+   junction junctionBottomRight
 
-    service db(logos:database)[Database] in ec2
-    service disk1(logos:aws-glacier)[Storage] in ec2
-    service disk2(logos:aws-s3)[Storage] in ec2
-    service server(logos:aws-ec2)[Server] in ec2
 
-    db:L -- R:server
-    disk1:T -- B:server
-    disk2:T -- B:db
+   junctionTopLeft:B -- T:feeder
+   junctionTopLeft:R -- L:junctionTopCenter
+   junctionTopCenter:T -- B:internet
+   executor:T -- B:junctionTopRight
+   junctionTopRight:L -- R:junctionTopCenter
+
+   junctionBottomLeft:T -- B:feeder
+   junctionBottomLeft:R -- L:junctionBottomCenter
+   tester:B -- T:junctionBottomCenter
+   executor:B -- T:junctionBottomRight
+   junctionBottomCenter:R -- L:junctionBottomRight
+   junctionBottomCenter:B -- T:database
 ```
